@@ -1,4 +1,5 @@
 ﻿
+using ITHelpDesk.Entities;
 using ITHelpDesk.DataAccess;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -33,8 +34,9 @@ namespace ITHelpDesk.Web.Controllers
             return View(tickets);
         }
 
-        [HttpGet]
+        
         // destek talebinin detaylarını gösterir
+        [HttpGet]
         public IActionResult Details(int id)
         {
             var ticket = _context.Tickets
@@ -42,6 +44,7 @@ namespace ITHelpDesk.Web.Controllers
                 .Include(t => t.Priority)
                 .Include(t => t.Status)
                 .Include(t => t.User)
+                .Include(t => t.AssignedTo)
                 .Include(t => t.Comments)
                     .ThenInclude(c => c.User)
                 .FirstOrDefault(t => t.Id == id);
@@ -52,6 +55,47 @@ namespace ITHelpDesk.Web.Controllers
             }
 
             return View(ticket);
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult AddComment(int ticketId, string? commentText)
+        {
+            // destek talebinin mevcut olduğunu kontrol et
+            if (!_context.Tickets.Any(t => t.Id == ticketId))
+            {
+                return NotFound();
+            }
+
+            // yorum alanını doğrula
+            if (string.IsNullOrWhiteSpace(commentText) ||
+                commentText.Trim().Length > 1000)
+            {
+                TempData["Error"] =
+                    "Yorum 1-1000 karakter arasında olmalıdır.";
+
+                return RedirectToAction(nameof(Details),
+                    new { id = ticketId });
+            }
+
+            // yeni yorum oluştur
+            var comment = new Comment
+            {
+                TicketId = ticketId,
+                UserId = 1,
+                CommentText = commentText.Trim(),
+                CreatedDate = DateTime.Now
+            };
+
+            // yorumu veritabanına kaydet
+            _context.Comments.Add(comment);
+            _context.SaveChanges();
+
+            TempData["Success"] = "Yorum başarıyla eklendi.";
+
+            return RedirectToAction(nameof(Details),
+                new { id = ticketId });
         }
 
         // düzenleme sayfasını açar

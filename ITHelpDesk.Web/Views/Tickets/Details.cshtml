@@ -1,5 +1,4 @@
-﻿
-@model ITHelpDesk.Entities.Ticket
+﻿@model ITHelpDesk.Entities.Ticket
 
 <div class="container mt-4">
 
@@ -14,16 +13,38 @@
         </a>
     </div>
 
+    <!-- islem bildirimleri -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
     <!-- talep bilgileri -->
     <div class="card shadow-sm border-0 mb-4">
         <div class="card-body">
+
             <h4 class="fw-bold">@Model.Title</h4>
             <hr />
 
             <div class="row">
+
                 <div class="col-md-6 mb-3">
                     <strong>Talep Sahibi</strong>
                     <p>@Model.User?.FullName</p>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>E-posta</strong>
+                    <p>@Model.User?.Email</p>
                 </div>
 
                 <div class="col-md-6 mb-3">
@@ -50,18 +71,21 @@
                     <strong>Oluşturulma Tarihi</strong>
                     <p>@Model.CreatedDate.ToString("dd.MM.yyyy HH:mm")</p>
                 </div>
+
             </div>
 
             <hr />
 
             <h5 class="fw-bold">Talep Açıklaması</h5>
-            <p class="mb-0">@Model.Description</p>
+            <p class="mb-0" style="white-space: pre-wrap;">@Model.Description</p>
+
         </div>
     </div>
 
     <!-- yorum geçmişi -->
     <div class="card shadow-sm border-0 mb-4">
         <div class="card-body">
+
             <h5 class="fw-bold mb-3">Yanıt ve Yorum Geçmişi</h5>
 
             @if (Model.Comments != null && Model.Comments.Any())
@@ -69,21 +93,74 @@
                 @foreach (var comment in Model.Comments.OrderBy(c => c.CreatedDate))
                 {
                     <div class="border rounded p-3 mb-3">
+
                         <div class="d-flex justify-content-between">
-                            <strong>@(comment.User?.FullName ?? "Bilinmeyen Kullanıcı")</strong>
+
+                            <strong>
+                                @(comment.User?.FullName ?? "Bilinmeyen Kullanıcı")
+                            </strong>
+
                             <small class="text-muted">
                                 @comment.CreatedDate.ToString("dd.MM.yyyy HH:mm")
                             </small>
+
                         </div>
 
-                        <p class="mb-0 mt-2">@comment.CommentText</p>
+                        <p class="mb-0 mt-2" style="white-space: pre-wrap;">@comment.CommentText</p>
+
                     </div>
                 }
             }
             else
             {
-                <p class="text-muted mb-0">Henüz yorum veya yanıt bulunmuyor.</p>
+                <p class="text-muted">
+                    Henüz yorum veya yanıt bulunmuyor.
+                </p>
             }
+
+        </div>
+    </div>
+
+    <!-- yeni yorum ekleme formu -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Yeni Yorum Ekle</h5>
+
+            <form asp-action="AddComment" method="post">
+
+                <input type="hidden"
+                       name="ticketId"
+                       value="@Model.Id" />
+
+                <div class="mb-3">
+
+                    <label for="commentText" class="form-label">
+                        Yorumunuz
+                    </label>
+
+                    <textarea id="commentText"
+                              name="commentText"
+                              class="form-control"
+                              rows="5"
+                              maxlength="1000"
+                              placeholder="Yorumunuzu buraya yazınız..."
+                              required></textarea>
+
+                    <small class="text-muted">
+                        En fazla 1000 karakter yazabilirsiniz.
+                    </small>
+
+                </div>
+
+                <div class="text-end">
+                    <button type="submit" class="btn btn-primary">
+                        Yorum Ekle
+                    </button>
+                </div>
+
+            </form>
+
         </div>
     </div>
 
