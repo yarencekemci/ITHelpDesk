@@ -145,3 +145,118 @@ a {
             padding: 10px 8px;
         }
 }
+
+
+/* IT Help Desk - genel arayüz */
+
+.helpdesk-body {
+    margin: 0;
+    background-color: #f1f5f9;
+    font-family: 'Segoe UI', sans-serif;
+    color: #1e293b;
+}
+
+.helpdesk-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* sol menü */
+
+.helpdesk-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background-color: #142238;
+    color: white;
+    padding: 24px 16px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+    .sidebar-brand i {
+        font-size: 28px;
+    }
+
+.sidebar-label {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+    .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #cbd5e1;
+        text-decoration: none;
+        padding: 12px 16px;
+        border-radius: 8px;
+        transition: 0.2s;
+    }
+
+        .sidebar-menu a:hover {
+            background-color: #263c59;
+            color: white;
+        }
+
+    .sidebar-menu i {
+        font-size: 18px;
+    }
+
+/* ana çalışma alanı */
+
+.helpdesk-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.helpdesk-header {
+    background-color: white;
+    padding: 20px 30px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.helpdesk-content {
+    padding: 30px;
+}
+
+    /* kart tasarımı */
+
+    .helpdesk-content .card {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    }
+
+/* mobil ekran uyumu */
+
+@media (max-width: 768px) {
+    .helpdesk-layout {
+        flex-direction: column;
+    }
+
+    .helpdesk-sidebar {
+        width: 100%;
+    }
+
+    .helpdesk-content {
+        padding: 15px;
+    }
+}
